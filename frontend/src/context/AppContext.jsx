@@ -343,12 +343,12 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
-      document.body.style.backgroundColor = '#090d16';
-      document.body.style.color = '#f8fafc';
+      document.body.style.backgroundColor = '#070b14';
+      document.body.style.color = '#ffffff';
     } else {
       document.documentElement.classList.remove('dark');
-      document.body.style.backgroundColor = '#f8fafc';
-      document.body.style.color = '#0f172a';
+      document.body.style.backgroundColor = '#f4f7fb';
+      document.body.style.color = '#000000';
     }
   }, [theme]);
 

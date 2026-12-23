@@ -111,14 +111,14 @@ export const Header = ({ title = "Welcome back!", subtitle = "Stay prepared, Sta
                   onClick={toggleTheme}
                   className="w-full flex items-center justify-between p-3 bg-[#180f2b] rounded-2xl border border-purple-600/60 hover:border-purple-400 transition-all cursor-pointer group shadow-md text-left"
                 >
-                  <div className="flex items-center gap-2.5 text-xs font-bold text-purple-200">
+                  <div className="flex items-center gap-2.5 text-xs font-bold">
                     <span className="text-base">{theme === 'dark' ? '🌙' : '☀️'}</span>
-                    <span>{theme === 'dark' ? 'Midnight Slate (Dark)' : 'Clean Daylight (Light)'}</span>
+                    <span>{theme === 'dark' ? 'Midnight Ocean (Dark)' : 'Clean Daylight (Light)'}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`px-2.5 py-1 rounded-xl text-[11px] font-black transition-all ${
                       theme === 'dark' 
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/40' 
+                        ? 'bg-sky-600 text-white shadow-md shadow-sky-600/40' 
                         : 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/40'
                     }`}>
                       {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
