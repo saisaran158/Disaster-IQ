@@ -97,13 +97,16 @@ export const SchoolAdminPortal = () => {
       const matchStd = dbStudents.find(s => s.email?.toLowerCase() === u.email?.toLowerCase());
       designation = matchStd ? `${matchStd.className || 'Class 6'} - ${matchStd.section || 'A'}` : 'Student Profile';
     }
+    const joinedDate = u.createdAt
+      ? new Date(u.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+      : '—';
     return {
       sno: idx + 1,
       name: u.fullName,
       email: u.email,
       role: u.role === 'STUDENT' ? 'Student' : (u.role === 'TEACHER' ? 'Teacher' : (u.role === 'PARENT' ? 'Parent' : 'Admin')),
       class: designation,
-      joined: '01 Aug 2026',
+      joined: joinedDate,
       status: u.active ? 'Active' : 'Pending'
     };
   });

@@ -91,6 +91,7 @@ public class AdminTeacherApprovalController {
             map.put("role", user.getRole().name());
             map.put("schoolName", user.getSchool() != null ? user.getSchool().getSchoolName() : "Green Valley High School");
             map.put("active", user.getActive());
+            map.put("createdAt", user.getCreatedAt() != null ? user.getCreatedAt().toString() : null);
             return map;
         }).collect(Collectors.toList());
         return ResponseEntity.ok(response);
