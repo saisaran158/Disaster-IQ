@@ -39,6 +39,7 @@ const AppContent = () => {
       return (
         <SignInPage
           onSwitchToSignUp={() => setAuthView('signup')}
+          onBackToHome={() => setAuthView(null)}
           onSignInSuccess={() => {
             setAuthView(null);
             setShowPortal(true);
@@ -51,6 +52,7 @@ const AppContent = () => {
       return (
         <SignUpPage
           onSwitchToSignIn={() => setAuthView('signin')}
+          onBackToHome={() => setAuthView(null)}
           onSignUpSuccess={() => setAuthView(null)}
         />
       );

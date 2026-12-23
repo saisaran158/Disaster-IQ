@@ -290,7 +290,7 @@ export const ForgotPasswordModal = ({ onClose, onPasswordResetComplete }) => {
   );
 };
 
-export const SignInPage = ({ onSwitchToSignUp, onSignInSuccess }) => {
+export const SignInPage = ({ onSwitchToSignUp, onSignInSuccess, onBackToHome }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -344,13 +344,24 @@ export const SignInPage = ({ onSwitchToSignUp, onSignInSuccess }) => {
     <div className="min-h-[85vh] flex items-center justify-center p-4 bg-[#07040a]">
       <div className="w-full max-w-lg bg-[#120b20]/90 backdrop-blur-2xl rounded-3xl p-8 sm:p-12 border border-purple-800/60 shadow-[0_20px_50px_rgba(7,4,10,0.95)] space-y-6 animate-fadeIn">
         {/* DisasterIQ Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-purple-600/30">
-            <Icon name="logo-shield" size={24} />
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-purple-600/30">
+              <Icon name="logo-shield" size={24} />
+            </div>
+            <span className="text-2xl font-black text-white tracking-tight">
+              Disaster<span className="text-purple-400 purple-glow-text">IQ</span>
+            </span>
           </div>
-          <span className="text-2xl font-black text-white tracking-tight">
-            Disaster<span className="text-purple-400 purple-glow-text">IQ</span>
-          </span>
+          {onBackToHome && (
+            <button
+              type="button"
+              onClick={onBackToHome}
+              className="text-xs font-extrabold text-purple-300 hover:text-white flex items-center gap-1 bg-purple-950/80 px-3.5 py-1.5 rounded-full border border-purple-800/60 cursor-pointer transition-colors"
+            >
+              ← Home
+            </button>
+          )}
         </div>
 
         {/* Title */}
@@ -443,7 +454,7 @@ export const SignInPage = ({ onSwitchToSignUp, onSignInSuccess }) => {
   );
 };
 
-export const SignUpPage = ({ onSwitchToSignIn, onSignUpSuccess }) => {
+export const SignUpPage = ({ onSwitchToSignIn, onSignUpSuccess, onBackToHome }) => {
   const { showToast } = useApp() || {};
   const [step, setStep] = useState(1); // 1: Choose Role, 2: Enter Details
   const [fullName, setFullName] = useState('');
@@ -531,12 +542,21 @@ export const SignUpPage = ({ onSwitchToSignIn, onSignUpSuccess }) => {
               Disaster<span className="text-purple-400 purple-glow-text">IQ</span>
             </span>
           </div>
-          {step === 2 && (
+          {step === 2 ? (
             <button
+              type="button"
               onClick={() => setStep(1)}
               className="text-xs font-extrabold text-purple-300 hover:text-white flex items-center gap-1 bg-purple-950/80 px-3.5 py-1.5 rounded-full border border-purple-800/60 cursor-pointer"
             >
               ← Back
+            </button>
+          ) : onBackToHome && (
+            <button
+              type="button"
+              onClick={onBackToHome}
+              className="text-xs font-extrabold text-purple-300 hover:text-white flex items-center gap-1 bg-purple-950/80 px-3.5 py-1.5 rounded-full border border-purple-800/60 cursor-pointer transition-colors"
+            >
+              ← Home
             </button>
           )}
         </div>
