@@ -26,7 +26,7 @@ public class ParentDashboardController {
     private final ParentDashboardService dashboardService;
     private final UserRepository userRepository;
     private final ParentRepository parentRepository;
-    private final org.springframework.mail.javamail.JavaMailSender mailSender;
+    private final com.kce.project.service.EmailService emailService;
     private final com.kce.project.repository.StudentRepository studentRepository;
 
     @GetMapping("/me")
@@ -95,11 +95,8 @@ public class ParentDashboardController {
                 User parentUser = parent.getUser();
                 if (parentUser != null && parentUser.getEmail() != null) {
                     String parentEmail = parentUser.getEmail();
-                    org.springframework.mail.SimpleMailMessage message = new org.springframework.mail.SimpleMailMessage();
-                    message.setTo(parentEmail);
-                    message.setSubject("DisasterIQ: Drill Completion Safety Report");
                     String studentName = (student.getUser() != null) ? student.getUser().getFullName() : "Your child";
-                    message.setText("Dear Parent/Guardian,\n\n"
+                    String emailBody = "Dear Parent/Guardian,\n\n"
                             + "We are pleased to inform you that your child, " + studentName + ",\n"
                             + "has successfully completed the \"" + title + "\" safety drill simulation.\n\n"
                             + "Drill Performance Details:\n"
@@ -107,17 +104,13 @@ public class ParentDashboardController {
                             + "- Status: " + (score >= 60 ? "Passed" : "Needs Review") + "\n\n"
                             + "Thank you for supporting disaster safety awareness and education!\n\n"
                             + "Best regards,\n"
-                            + "DisasterIQ Team");
-                    
-                    // Send asynchronously to prevent HTTP gateway response timeout
-                    java.util.concurrent.CompletableFuture.runAsync(() -> {
-                        try {
-                            mailSender.send(message);
-                            System.out.println("[EMAIL SUCCESS] Sent score update to parent: " + parentEmail);
-                        } catch (Exception ex) {
-                            System.err.println("[EMAIL ERROR] Failed to send email to parent: " + parentEmail + ". Reason: " + ex.getMessage());
-                        }
-                    });
+                            + "DisasterIQ Team";
+
+                    emailService.sendEmailAsync(
+                            parentEmail,
+                            "DisasterIQ: Drill Completion Safety Report",
+                            emailBody
+                    );
                     
                     response.put("notified", true);
                     response.put("email", parentEmail);
