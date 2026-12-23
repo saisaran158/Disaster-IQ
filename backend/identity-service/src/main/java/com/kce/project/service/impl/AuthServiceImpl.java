@@ -367,19 +367,20 @@ public class AuthServiceImpl implements AuthService {
         System.err.println("[OTP RESET] OTP for user " + email + " is: " + otp);
         System.out.println("----------------------------------------");
 
-        try {
-            org.springframework.mail.SimpleMailMessage message = new org.springframework.mail.SimpleMailMessage();
-            message.setFrom("disaster.iq8@gmail.com");
-            message.setTo(email.trim());
-            message.setSubject("DisasterIQ Password Reset Verification Code");
-            message.setText("Hello,\n\nYou requested a password reset on DisasterIQ. Your 4-digit OTP verification code is:\n\n"
-                    + otp + "\n\nIf you did not request this, please ignore this email.\n\nBest regards,\nDisasterIQ Team");
-            mailSender.send(message);
-            System.out.println("[EMAIL SUCCESS] Sent OTP to " + email);
-        } catch (Exception e) {
-            System.err.println("[EMAIL ERROR] Failed to send email to " + email + ": " + e.getMessage());
-            e.printStackTrace();
-        }
+        java.util.concurrent.CompletableFuture.runAsync(() -> {
+            try {
+                org.springframework.mail.SimpleMailMessage message = new org.springframework.mail.SimpleMailMessage();
+                message.setFrom("disaster.iq8@gmail.com");
+                message.setTo(email.trim());
+                message.setSubject("DisasterIQ Password Reset Verification Code");
+                message.setText("Hello,\n\nYou requested a password reset on DisasterIQ. Your 4-digit OTP verification code is:\n\n"
+                        + otp + "\n\nIf you did not request this, please ignore this email.\n\nBest regards,\nDisasterIQ Team");
+                mailSender.send(message);
+                System.out.println("[EMAIL SUCCESS] Sent OTP to " + email);
+            } catch (Exception e) {
+                System.err.println("[EMAIL ERROR] Failed to send email to " + email + ": " + e.getMessage());
+            }
+        });
 
         java.util.Map<String, String> response = new java.util.HashMap<>();
         response.put("message", "Verification code sent to " + email);

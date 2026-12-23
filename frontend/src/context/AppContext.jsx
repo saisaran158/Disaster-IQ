@@ -183,11 +183,13 @@ export const AppProvider = ({ children }) => {
     localStorage.setItem('role', normalized);
   };
   const [activeTab, setActiveTabState] = useState(() => {
-    const savedRole = localStorage.getItem('role') || 'PUBLIC';
+    const rawRole = localStorage.getItem('role') || 'PUBLIC';
+    const savedRole = rawRole === 'COLLECTOR' ? 'DISTRICT' : rawRole;
     return localStorage.getItem(`activeTab_${savedRole}`) || 'dashboard';
   });
   const setActiveTab = (tab) => {
-    const savedRole = localStorage.getItem('role') || 'PUBLIC';
+    const rawRole = localStorage.getItem('role') || 'PUBLIC';
+    const savedRole = rawRole === 'COLLECTOR' ? 'DISTRICT' : rawRole;
     setActiveTabState(tab);
     localStorage.setItem(`activeTab_${savedRole}`, tab);
   };
@@ -317,6 +319,7 @@ export const AppProvider = ({ children }) => {
     localStorage.removeItem('parentId');
     localStorage.removeItem('role');
     localStorage.removeItem('showPortal');
+    localStorage.removeItem('authView');
     localStorage.removeItem('activeTab_STUDENT');
     localStorage.removeItem('activeTab_TEACHER');
     localStorage.removeItem('activeTab_PARENT');

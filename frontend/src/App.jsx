@@ -10,7 +10,17 @@ import { DistrictCollectorPortal } from './pages/district/DistrictCollectorPorta
 
 const AppContent = () => {
   const { role, logout } = useApp();
-  const [authView, setAuthView] = useState(null);
+  const [authView, setAuthViewState] = useState(() => {
+    return localStorage.getItem('authView') || null;
+  });
+  const setAuthView = (val) => {
+    setAuthViewState(val);
+    if (val) {
+      localStorage.setItem('authView', val);
+    } else {
+      localStorage.removeItem('authView');
+    }
+  };
   const [showPortal, setShowPortalState] = useState(() => {
     const token = localStorage.getItem('token');
     const savedRole = localStorage.getItem('role');
