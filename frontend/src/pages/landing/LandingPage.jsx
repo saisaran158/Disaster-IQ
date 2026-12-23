@@ -148,7 +148,7 @@ export const LandingPage = ({ onGoToSignIn, onGoToSignUp, onGoToDashboard }) => 
 
           <h1 className="text-4xl sm:text-6xl font-black text-white leading-[1.12] tracking-tight">
             AI-Powered <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-300 to-violet-500 purple-glow-text">Disaster Preparedness</span> <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 purple-glow-text">Disaster Preparedness</span> <br />
             Learning Platform
           </h1>
 
@@ -179,19 +179,19 @@ export const LandingPage = ({ onGoToSignIn, onGoToSignUp, onGoToDashboard }) => 
 
         {/* Floating Badges Visual Element */}
         <div className="lg:col-span-5 relative min-h-[340px] flex flex-wrap items-center justify-center gap-3.5 p-8 purple-glass rounded-3xl animate-float">
-          <div className="px-4 py-2.5 bg-[#1e1038] border border-purple-500/40 text-purple-200 text-xs font-bold rounded-full shadow-lg flex items-center gap-2">
+          <div className="px-4 py-2.5 bg-sky-50 dark:bg-slate-800/90 border border-sky-200 dark:border-sky-500/40 text-black dark:text-white text-xs font-bold rounded-full shadow-md flex items-center gap-2">
             <span className="text-base">⚡</span><span>Earthquake Drill</span>
           </div>
-          <div className="px-4 py-2.5 bg-[#2a1240] border border-fuchsia-500/40 text-fuchsia-200 text-xs font-bold rounded-full shadow-lg flex items-center gap-2">
+          <div className="px-4 py-2.5 bg-amber-50 dark:bg-slate-800/90 border border-amber-200 dark:border-amber-500/40 text-black dark:text-white text-xs font-bold rounded-full shadow-md flex items-center gap-2">
             <span className="text-base">🔔</span><span>Emergency Alert</span>
           </div>
-          <div className="px-4 py-2.5 bg-[#280d38] border border-rose-500/40 text-rose-200 text-xs font-bold rounded-full shadow-lg flex items-center gap-2">
+          <div className="px-4 py-2.5 bg-rose-50 dark:bg-slate-800/90 border border-rose-200 dark:border-rose-500/40 text-black dark:text-white text-xs font-bold rounded-full shadow-md flex items-center gap-2">
             <span className="text-base">🔥</span><span>Fire Evacuation</span>
           </div>
-          <div className="px-5 py-3 bg-[#130b24] border border-purple-400 text-purple-300 text-xs font-black rounded-full shadow-xl flex items-center gap-2 animate-glow">
+          <div className="px-5 py-3 bg-cyan-50 dark:bg-slate-800 border border-cyan-400 dark:border-cyan-400/70 text-black dark:text-white text-xs font-black rounded-full shadow-lg flex items-center gap-2">
             <span className="text-base">🤖</span><span>DisasterIQ AI Engine</span>
           </div>
-          <div className="px-4 py-2.5 bg-[#111638] border border-indigo-500/40 text-indigo-200 text-xs font-bold rounded-full shadow-lg flex items-center gap-2">
+          <div className="px-4 py-2.5 bg-blue-50 dark:bg-slate-800/90 border border-blue-200 dark:border-blue-500/40 text-black dark:text-white text-xs font-bold rounded-full shadow-md flex items-center gap-2">
             <span className="text-base">🌊</span><span>Flood Response</span>
           </div>
         </div>

@@ -88,7 +88,7 @@ export const Sidebar = ({ activeTab, onSelectTab }) => {
               className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-extrabold transition-all duration-200 text-left cursor-pointer ${
                 isActive
                   ? 'purple-glow-btn text-white shadow-lg shadow-sky-600/30 border border-sky-400/30 scale-[1.02]'
-                  : 'text-purple-200/70 hover:bg-sky-500/10 hover:border hover:border-sky-500/30'
+                  : 'text-slate-900 dark:text-white hover:bg-sky-500/10 hover:border hover:border-sky-500/30'
               }`}
             >
               <Icon name={item.icon} size={20} className={isActive ? 'text-white' : 'text-sky-500'} />

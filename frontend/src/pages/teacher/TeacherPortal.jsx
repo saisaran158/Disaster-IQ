@@ -435,7 +435,7 @@ export const TeacherPortal = () => {
                   </div>
                   <div>
                     <span className="text-xs text-gray-500 dark:text-gray-400 font-bold block uppercase tracking-wider">Completed assignments</span>
-                    <span className="text-3xl font-black text-black dark:text-white">{dashboardMetrics ? dashboardMetrics.completedAssignments : 0}</span>
+                    <span className="text-3xl font-black text-black dark:text-white">{dashboardMetrics?.completedAssignments ?? 0}</span>
                   </div>
                 </div>
               </div>
@@ -450,7 +450,7 @@ export const TeacherPortal = () => {
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => setShowAddStudentModal(true)}
-                        className="px-4 py-2 bg-black dark:bg-blue-600 text-white rounded-xl text-xs font-extrabold shadow-md hover:opacity-90 flex items-center gap-1.5"
+                        className="px-4 py-2 purple-glow-btn text-white rounded-xl text-xs font-extrabold shadow-md hover:opacity-90 flex items-center gap-1.5 cursor-pointer"
                       >
                         <span>+ Generate Student Credentials</span>
                       </button>
