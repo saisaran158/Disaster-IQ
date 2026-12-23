@@ -1,8 +1,23 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from './Icons';
 
-// ── Grok / xAI / Groq API System Prompt ───────────────────────────────────────
-const SYSTEM_PROMPT = `You are DisasterIQ AI Assistant, a helpful and expert AI tutor powered by Grok. You specialize in disaster preparedness, safety drills, emergency response, first aid, earthquake/fire/flood protocols, and student learning guidance. Answer dynamically, accurately, encouragingly, and clearly formatted with bolding (**text**), bullet points, and emojis. Keep responses engaging for school students.`;
+// ── DisasterIQ Strict Domain System Prompt ───────────────────────────────────
+const SYSTEM_PROMPT = `You are the DisasterIQ AI Assistant, a specialized disaster preparedness tutor built exclusively for the DisasterIQ school safety platform.
+
+About DisasterIQ:
+- DisasterIQ is an AI-powered Disaster Preparedness Learning & Assessment Platform for schools (with Student, Teacher, Parent, School Admin, and District Collector portals).
+- Core DisasterIQ simulation modules:
+  1. Earthquake Safety & Drop-Cover-Hold (seismic tremors, structural safety, evacuation drills)
+  2. School Fire Evacuation & P.A.S.S. (Pull, Aim, Squeeze, Sweep; smoke safety, emergency assembly)
+  3. Flash Flood Early Warning & High Ground (flood electrical hazards, emergency rescue, vertical shelter)
+  4. Landslide Early Signals & Slope Escape (slope instability signals, perpendicular escape routes)
+- Students complete timed assessments (15 questions per module), earn readiness scores & badges, and receive adaptive learning guidance.
+
+STRICT SCOPE RULE:
+- ONLY answer questions related to disasters, disaster preparedness, safety drills, emergency response, first aid, emergency kits, or the DisasterIQ platform/assessments/progress.
+- If the user asks about ANYTHING unrelated to disasters or DisasterIQ (such as tractors, vehicles, movies, sports, general coding, cooking, etc.), DO NOT answer the unrelated topic. Reply ONLY with:
+"I am your DisasterIQ Assistant. You can ask doubts related to disasters, safety drills, emergency response, first aid, or DisasterIQ simulations!"
+- Format valid disaster answers clearly using **bolding**, bullet points, and relevant emojis.`;
 
 async function callGrokAI(userText, messageHistory, apiKey) {
   const cleanKey = apiKey.trim().replace(/[\r\n\t]/g, '').replace(/^["'`:;]+|["'`:;]+$/g, '');
@@ -145,53 +160,23 @@ export const AIChatBox = () => {
     {
       id: 1,
       role: 'ai',
-      text: `👋 Hello! I'm your **DisasterIQ AI Assistant** powered by Grok AI.\n\nAll my responses are generated live by Grok AI. Please enter your API key in **⚙️ Grok AI Config** at the top right to start chatting!`,
+      text: `👋 Hello! I'm your **DisasterIQ AI Assistant**.\n\nAsk me anything about **earthquakes, fires, floods, landslides, first aid, emergency kits, or DisasterIQ drills**!`,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [apiKey, setApiKey] = useState(() => 
-    localStorage.getItem('grok_api_key') || 
-    import.meta.env.VITE_GROK_API_KEY || 
-    import.meta.env.VITE_XAI_API_KEY || 
-    import.meta.env.VITE_GROQ_API_KEY || 
-    ''
-  );
-  const [showConfigModal, setShowConfigModal] = useState(false);
-  const [tempApiKey, setTempApiKey] = useState(apiKey);
-  const [testStatus, setTestStatus] = useState(null); // null | 'testing' | { success: true/false, msg: string }
+  const apiKey =
+    import.meta.env.VITE_GROK_API_KEY ||
+    import.meta.env.VITE_XAI_API_KEY ||
+    import.meta.env.VITE_GROQ_API_KEY ||
+    localStorage.getItem('grok_api_key') ||
+    '';
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
-
-  const handleSaveApiKey = () => {
-    const trimmed = tempApiKey.trim().replace(/[\r\n\t]/g, '').replace(/^["'`:;]+|["'`:;]+$/g, '');
-    setApiKey(trimmed);
-    if (trimmed) {
-      localStorage.setItem('grok_api_key', trimmed);
-    } else {
-      localStorage.removeItem('grok_api_key');
-    }
-    setShowConfigModal(false);
-    setTestStatus(null);
-  };
-
-  const handleTestKey = async () => {
-    if (!tempApiKey.trim()) {
-      setTestStatus({ success: false, msg: 'Please enter an API key to test' });
-      return;
-    }
-    setTestStatus({ testing: true });
-    try {
-      await callGrokAI('Say Hello in 3 words', [], tempApiKey);
-      setTestStatus({ success: true, msg: '✅ API Key Verified & Connected!' });
-    } catch (err) {
-      setTestStatus({ success: false, msg: `❌ ${err.message}` });
-    }
-  };
 
   const sendMessage = async (text) => {
     const userText = text || input.trim();
@@ -212,13 +197,13 @@ export const AIChatBox = () => {
     let aiText = '';
 
     if (!apiKey.trim()) {
-      aiText = `🔑 **Grok AI API Key Required**\n\nPlease enter your **Grok AI (xAI or Groq) API Key** by clicking the **⚙️ Grok AI Config** button in the top right to start receiving real-time AI responses!`;
+      aiText = `⚠️ **DisasterIQ AI Assistant is currently unavailable.** Please configure the environment API key and redeploy.`;
     } else {
       try {
         aiText = await callGrokAI(userText, updatedMessages, apiKey.trim());
       } catch (err) {
         console.error('Grok AI API call failed:', err);
-        aiText = `⚠️ **Grok AI Response Error:** ${err.message || 'Unable to fetch response'}\n\nPlease check your key in **⚙️ Grok AI Config** or paste a fresh API key from **console.groq.com/keys** (\`gsk_...\`).`;
+        aiText = `⚠️ **AI Response Error:** ${err.message || 'Unable to fetch response right now. Please try again shortly.'}`;
       }
     }
 
@@ -257,19 +242,10 @@ export const AIChatBox = () => {
           <div className="flex items-center gap-1.5">
             <span className={`w-2 h-2 rounded-full animate-pulse shadow-sm ${apiKey ? 'bg-emerald-400 shadow-emerald-400' : 'bg-amber-400 shadow-amber-400'}`} />
             <span className="text-[11px] text-purple-200 font-medium">
-              {apiKey ? 'Grok AI Connected — Ask anything!' : 'API Key Required — Click ⚙️ Grok AI Config'}
+              {apiKey ? 'Online — Ask any disaster preparedness doubt!' : 'AI Assistant Offline'}
             </span>
           </div>
         </div>
-
-        <button
-          onClick={() => { setTempApiKey(apiKey); setTestStatus(null); setShowConfigModal(true); }}
-          className="ml-auto text-[11px] font-bold bg-purple-900/60 border border-purple-500/40 hover:bg-purple-800/80 text-purple-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
-          title="Configure Grok / xAI / Groq API Key"
-        >
-          <span>⚙️</span>
-          <span>{apiKey ? 'Grok Key Set' : 'Grok AI Config'}</span>
-        </button>
       </div>
 
       {/* Quick prompt chips */}
@@ -337,7 +313,7 @@ export const AIChatBox = () => {
             onChange={e => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={isTyping}
-            placeholder="Ask Grok AI any question live..."
+            placeholder="Ask any disaster safety or preparedness question..."
             className="flex-1 bg-transparent text-xs font-medium text-white placeholder-purple-400/50 focus:outline-none disabled:opacity-50"
           />
           <button
@@ -355,80 +331,6 @@ export const AIChatBox = () => {
           100% Powered by Grok AI · Real-Time LLM Response · Press Enter to Send
         </p>
       </div>
-
-      {/* Grok API Key Config Modal */}
-      {showConfigModal && (
-        <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="w-full max-w-md bg-[#0e071b] border-2 border-purple-500/50 rounded-2xl p-6 space-y-4 shadow-2xl text-white">
-            <div className="flex items-center justify-between border-b border-purple-900/50 pb-3">
-              <div className="flex items-center gap-2">
-                <span className="text-lg">🤖</span>
-                <h4 className="text-sm font-extrabold">Configure Grok AI Key</h4>
-              </div>
-              <button
-                onClick={() => setShowConfigModal(false)}
-                className="text-purple-400 hover:text-white p-1 rounded-lg cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <p className="text-xs text-purple-200/80 leading-relaxed">
-              Enter your <strong>xAI Grok API key</strong> (<code className="bg-purple-950 px-1 py-0.5 rounded text-purple-300">xai-...</code>) or <strong>Groq Cloud API key</strong> (<code className="bg-purple-950 px-1 py-0.5 rounded text-purple-300">gsk_...</code>). All chatbot replies are generated 100% live by Grok AI.
-            </p>
-
-            <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-purple-300">API Key</label>
-              <input
-                type="password"
-                value={tempApiKey}
-                onChange={e => { setTempApiKey(e.target.value); setTestStatus(null); }}
-                placeholder="gsk_... or xai-..."
-                className="w-full bg-[#160b2b] border border-purple-500/40 rounded-xl px-3 py-2 text-xs text-white placeholder-purple-500/40 focus:outline-none focus:border-purple-400 font-mono"
-              />
-            </div>
-
-            {testStatus && (
-              <div className={`text-xs p-2.5 rounded-xl border font-medium ${
-                testStatus.testing 
-                  ? 'bg-purple-950/60 border-purple-500/40 text-purple-200 animate-pulse'
-                  : testStatus.success
-                  ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
-                  : 'bg-red-950/60 border-red-500/40 text-red-300'
-              }`}>
-                {testStatus.testing ? '⏳ Testing connection to Grok AI...' : testStatus.msg}
-              </div>
-            )}
-
-            <div className="flex gap-2 pt-2">
-              <button
-                type="button"
-                onClick={handleTestKey}
-                disabled={testStatus?.testing}
-                className="bg-purple-900/60 border border-purple-500/40 hover:bg-purple-800 text-purple-200 text-xs font-bold px-3 py-2.5 rounded-xl transition-all cursor-pointer disabled:opacity-50"
-              >
-                Test Key
-              </button>
-              <button
-                type="button"
-                onClick={handleSaveApiKey}
-                className="flex-1 purple-glow-btn text-white text-xs font-bold py-2.5 rounded-xl shadow-lg cursor-pointer"
-              >
-                Save & Connect
-              </button>
-              {apiKey && (
-                <button
-                  type="button"
-                  onClick={() => { setTempApiKey(''); setApiKey(''); localStorage.removeItem('grok_api_key'); setTestStatus(null); setShowConfigModal(false); }}
-                  className="bg-red-950/60 border border-red-500/40 text-red-300 hover:bg-red-900 text-xs font-bold px-3 py-2.5 rounded-xl cursor-pointer"
-                >
-                  Clear Key
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
