@@ -131,7 +131,8 @@ html.dark .bg-\[\#07040a\]\/40 {
   color: #ffffff !important;
 }
 html.dark .bg-\[\#0a0512\],
-html.dark .bg-\[\#0c0714\] {
+html.dark .bg-\[\#0c0714\],
+html.dark .bg-\[\#0d0718\] {
   background-color: #0b1120 !important;
   color: #ffffff !important;
 }
@@ -144,7 +145,10 @@ html.dark .bg-\[\#0e071b\] {
 }
 html.dark .bg-\[\#1a102e\],
 html.dark .bg-\[\#180f2b\],
-html.dark .bg-\[\#160b2b\] {
+html.dark .bg-\[\#160b2b\],
+html.dark .bg-\[\#160d29\],
+html.dark .bg-\[\#251745\],
+html.dark .bg-\[\#201438\] {
   background-color: #1e293b !important;
   color: #ffffff !important;
 }
@@ -204,7 +208,8 @@ html:not(.dark) .bg-\[\#07040a\]\/40 {
   color: #000000 !important;
 }
 html:not(.dark) .bg-\[\#0a0512\],
-html:not(.dark) .bg-\[\#0c0714\] {
+html:not(.dark) .bg-\[\#0c0714\],
+html:not(.dark) .bg-\[\#0d0718\] {
   background-color: #ffffff !important;
   color: #000000 !important;
 }
@@ -222,6 +227,9 @@ html:not(.dark) .bg-slate-950 {
 html:not(.dark) .bg-\[\#1a102e\],
 html:not(.dark) .bg-\[\#180f2b\],
 html:not(.dark) .bg-\[\#160b2b\],
+html:not(.dark) .bg-\[\#160d29\],
+html:not(.dark) .bg-\[\#251745\],
+html:not(.dark) .bg-\[\#201438\],
 html:not(.dark) .bg-gray-800,
 html:not(.dark) .bg-slate-800 {
   background-color: #eaf0f6 !important;
