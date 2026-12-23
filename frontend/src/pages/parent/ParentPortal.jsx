@@ -384,7 +384,7 @@ export const ParentPortal = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-sm font-extrabold text-white block">Appearance Theme</span>
-                      <span className="text-xs text-purple-300/80">Current Theme: Black & Royal Purple 🌙</span>
+                      <span className="text-xs text-purple-300/80">Current Theme: Midnight Ocean (Dark) 🌙 / Clean Daylight (Light) ☀️</span>
                     </div>
                     <button onClick={toggleTheme} className="purple-glow-btn px-4 py-2 text-white text-xs font-bold rounded-xl">
                       Toggle Mode
