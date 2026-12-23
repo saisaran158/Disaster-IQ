@@ -184,14 +184,27 @@ html.dark .text-purple-400\/70,
 html.dark .text-purple-400\/60 {
   color: #38bdf8 !important;
 }
+html.dark .bg-purple-950,
 html.dark .bg-purple-950\/80,
 html.dark .bg-purple-950\/60,
 html.dark .bg-purple-950\/50,
+html.dark .bg-purple-950\/40,
+html.dark .bg-purple-950\/30,
+html.dark .bg-purple-950\/20,
 html.dark .bg-purple-900\/60,
 html.dark .bg-purple-900\/40,
-html.dark .bg-purple-900\/80 {
-  background-color: rgba(30, 41, 59, 0.9) !important;
+html.dark .bg-purple-900\/80,
+html.dark .bg-fuchsia-950 {
+  background-color: rgba(14, 165, 233, 0.16) !important;
   color: #ffffff !important;
+}
+html.dark .hover\:bg-purple-900\/20:hover,
+html.dark .hover\:bg-purple-950\/20:hover,
+html.dark .hover\:bg-purple-950\/30:hover,
+html.dark .hover\:bg-purple-950\/40:hover,
+html.dark .hover\:bg-purple-950\/50:hover,
+html.dark .hover\:bg-purple-950\/60:hover {
+  background-color: rgba(30, 41, 59, 0.7) !important;
 }
 html.dark .from-purple-950 { --tw-gradient-from: #0f172a !important; }
 html.dark .via-purple-900 { --tw-gradient-via: #0c4a6e !important; }
@@ -289,14 +302,51 @@ html:not(.dark) .text-purple-400\/70,
 html:not(.dark) .text-purple-400\/60 {
   color: #0284c7 !important;
 }
+html:not(.dark) .bg-purple-950,
 html:not(.dark) .bg-purple-950\/80,
 html:not(.dark) .bg-purple-950\/60,
 html:not(.dark) .bg-purple-950\/50,
+html:not(.dark) .bg-purple-950\/40,
+html:not(.dark) .bg-purple-950\/30,
+html:not(.dark) .bg-purple-950\/20,
 html:not(.dark) .bg-purple-900\/60,
 html:not(.dark) .bg-purple-900\/40,
-html:not(.dark) .bg-purple-900\/80 {
+html:not(.dark) .bg-purple-900\/80,
+html:not(.dark) .bg-fuchsia-950,
+html:not(.dark) .bg-blue-950 {
   background-color: #e0f2fe !important;
   color: #000000 !important;
+}
+html:not(.dark) .bg-emerald-950,
+html:not(.dark) .bg-emerald-950\/50,
+html:not(.dark) .bg-emerald-950\/40,
+html:not(.dark) .bg-emerald-950\/30,
+html:not(.dark) .bg-emerald-950\/80 {
+  background-color: #dcfce7 !important;
+  color: #065f46 !important;
+}
+html:not(.dark) .bg-rose-950,
+html:not(.dark) .bg-rose-950\/80,
+html:not(.dark) .bg-rose-950\/60,
+html:not(.dark) .bg-rose-950\/40,
+html:not(.dark) .bg-rose-950\/30,
+html:not(.dark) .bg-rose-950\/20 {
+  background-color: #ffe4e6 !important;
+  color: #9f1239 !important;
+}
+html:not(.dark) .bg-amber-950,
+html:not(.dark) .bg-amber-950\/80,
+html:not(.dark) .bg-yellow-950 {
+  background-color: #fef3c7 !important;
+  color: #000000 !important;
+}
+html:not(.dark) .hover\:bg-purple-900\/20:hover,
+html:not(.dark) .hover\:bg-purple-950\/20:hover,
+html:not(.dark) .hover\:bg-purple-950\/30:hover,
+html:not(.dark) .hover\:bg-purple-950\/40:hover,
+html:not(.dark) .hover\:bg-purple-950\/50:hover,
+html:not(.dark) .hover\:bg-purple-950\/60:hover {
+  background-color: #f1f5f9 !important;
 }
 html:not(.dark) .from-purple-950,
 html:not(.dark) .via-purple-900,
