@@ -2,9 +2,35 @@
 
 :root {
   font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #4f46e5;
+  --accent-secondary: #0284c7;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+}
+
+html.dark {
   color-scheme: dark;
-  background-color: #07040a;
-  color: #f8fafc;
+  --bg-canvas: #090d16;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-elevated: #1f2937;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --accent-primary: #6366f1;
+  --accent-secondary: #38bdf8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
 }
 
 * {
@@ -14,66 +40,245 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #07040a;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.18) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(147, 51, 234, 0.14) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(88, 28, 135, 0.1) 0px, transparent 60%);
-  background-attachment: fixed;
-  color: #f8fafc;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Royal Purple Custom Scrollbar */
+html.dark body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.14) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.10) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.06) 0px, transparent 45%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Clean Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0c0714;
+  background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #6d28d9;
+  background: var(--border-strong);
   border-radius: 4px;
-  border: 2px solid #0c0714;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8b5cf6;
+  background: var(--accent-primary);
 }
 
-/* Glassmorphism & Royal Purple Cards */
+/* Modern Glassmorphism Cards */
 .purple-glass {
-  background: rgba(18, 11, 31, 0.75);
+  background: var(--bg-surface);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(168, 85, 247, 0.2);
-  box-shadow: 0 10px 30px -10px rgba(7, 4, 10, 0.8), 0 0 20px -5px rgba(124, 58, 237, 0.15);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+}
+
+html.dark .purple-glass {
+  background: rgba(17, 24, 39, 0.82);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
 }
 
 .purple-glass-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .purple-glass-hover:hover {
-  transform: translateY(-4px);
-  background: rgba(24, 15, 40, 0.85);
-  border-color: rgba(168, 85, 247, 0.45);
-  box-shadow: 0 20px 40px -15px rgba(7, 4, 10, 0.9), 0 0 30px rgba(147, 51, 234, 0.25);
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 18px 36px -14px rgba(79, 70, 229, 0.22);
 }
 
-/* Glow Effects */
+/* Sleek Indigo-to-Cyan Primary Action Button */
 .purple-glow-btn {
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
-  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.32);
+  transition: all 0.25s ease;
 }
 .purple-glow-btn:hover {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-  box-shadow: 0 6px 28px rgba(168, 85, 247, 0.6);
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%) !important;
+  box-shadow: 0 6px 24px rgba(79, 70, 229, 0.45);
+  transform: translateY(-1px);
 }
 
 .purple-glow-text {
-  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  background: linear-gradient(135deg, #6366f1, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+/* ── Global Theme Harmonization (Dark: Midnight Slate | Light: Clean Daylight) ── */
+/* Remap legacy void-purple surfaces in Dark Mode to crisp Midnight Slate */
+html.dark .bg-\[\#07040a\],
+html.dark .bg-\[\#07040a\]\/80,
+html.dark .bg-\[\#07040a\]\/85,
+html.dark .bg-\[\#07040a\]\/95,
+html.dark .bg-\[\#07040a\]\/40 {
+  background-color: #090d16 !important;
+}
+html.dark .bg-\[\#0a0512\],
+html.dark .bg-\[\#0c0714\] {
+  background-color: #0d1320 !important;
+}
+html.dark .bg-\[\#120b20\],
+html.dark .bg-\[\#120b20\]\/90,
+html.dark .bg-\[\#130b24\],
+html.dark .bg-\[\#0e071b\] {
+  background-color: #111827 !important;
+}
+html.dark .bg-\[\#1a102e\],
+html.dark .bg-\[\#180f2b\],
+html.dark .bg-\[\#160b2b\] {
+  background-color: #1e293b !important;
+}
+html.dark .border-purple-900\/40,
+html.dark .border-purple-900\/50,
+html.dark .border-purple-900\/60,
+html.dark .border-purple-800\/60,
+html.dark .border-purple-800\/80,
+html.dark .border-purple-700\/50 {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html.dark .border-purple-500\/30,
+html.dark .border-purple-500\/40,
+html.dark .border-purple-500\/50,
+html.dark .border-purple-500\/60,
+html.dark .border-purple-600\/60 {
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+html.dark .text-purple-200,
+html.dark .text-purple-100 {
+  color: #e2e8f0 !important;
+}
+html.dark .text-purple-300,
+html.dark .text-purple-300\/70,
+html.dark .text-purple-300\/80,
+html.dark .text-purple-200\/80 {
+  color: #94a3b8 !important;
+}
+html.dark .text-purple-400,
+html.dark .text-purple-400\/70,
+html.dark .text-purple-400\/60 {
+  color: #38bdf8 !important;
+}
+html.dark .bg-purple-950\/80,
+html.dark .bg-purple-950\/60,
+html.dark .bg-purple-950\/50,
+html.dark .bg-purple-900\/60,
+html.dark .bg-purple-900\/40 {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+}
+html.dark .from-purple-950 {
+  --tw-gradient-from: #0f172a !important;
+}
+html.dark .via-purple-900 {
+  --tw-gradient-via: #1e293b !important;
+}
+html.dark .to-indigo-950 {
+  --tw-gradient-to: #0f172a !important;
+}
+
+/* Clean Daylight Light Mode Overrides */
+html:not(.dark) .bg-\[\#07040a\],
+html:not(.dark) .bg-\[\#07040a\]\/80,
+html:not(.dark) .bg-\[\#07040a\]\/85,
+html:not(.dark) .bg-\[\#07040a\]\/95,
+html:not(.dark) .bg-\[\#07040a\]\/40 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .bg-\[\#0a0512\],
+html:not(.dark) .bg-\[\#0c0714\] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .bg-\[\#120b20\],
+html:not(.dark) .bg-\[\#120b20\]\/90,
+html:not(.dark) .bg-\[\#130b24\],
+html:not(.dark) .bg-\[\#0e071b\] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .bg-\[\#1a102e\],
+html:not(.dark) .bg-\[\#180f2b\],
+html:not(.dark) .bg-\[\#160b2b\] {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .border-purple-900\/40,
+html:not(.dark) .border-purple-900\/50,
+html:not(.dark) .border-purple-900\/60,
+html:not(.dark) .border-purple-800\/60,
+html:not(.dark) .border-purple-800\/80,
+html:not(.dark) .border-purple-700\/50,
+html:not(.dark) .border-purple-500\/30,
+html:not(.dark) .border-purple-500\/40,
+html:not(.dark) .border-purple-500\/50,
+html:not(.dark) .border-purple-500\/60,
+html:not(.dark) .border-purple-600\/60 {
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .text-white:not(.purple-glow-btn):not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-blue-600):not(.bg-amber-600):not(.bg-purple-600) {
+  color: #0f172a !important;
+}
+html:not(.dark) .purple-glow-btn .text-white,
+html:not(.dark) button.purple-glow-btn,
+html:not(.dark) .bg-gradient-to-tr .text-white {
+  color: #ffffff !important;
+}
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200,
+html:not(.dark) .text-purple-100,
+html:not(.dark) .text-purple-200 {
+  color: #1e293b !important;
+}
+html:not(.dark) .text-purple-300,
+html:not(.dark) .text-purple-300\/70,
+html:not(.dark) .text-purple-300\/80,
+html:not(.dark) .text-purple-200\/80 {
+  color: #475569 !important;
+}
+html:not(.dark) .text-purple-400,
+html:not(.dark) .text-purple-400\/70,
+html:not(.dark) .text-purple-400\/60 {
+  color: #4f46e5 !important;
+}
+html:not(.dark) .bg-purple-950\/80,
+html:not(.dark) .bg-purple-950\/60,
+html:not(.dark) .bg-purple-950\/50,
+html:not(.dark) .bg-purple-900\/60,
+html:not(.dark) .bg-purple-900\/40,
+html:not(.dark) .bg-purple-900\/80 {
+  background-color: #eef2ff !important;
+  color: #3730a3 !important;
+}
+html:not(.dark) .from-purple-950,
+html:not(.dark) .via-purple-900,
+html:not(.dark) .to-indigo-950 {
+  --tw-gradient-from: #eef2ff !important;
+  --tw-gradient-via: #e0f2fe !important;
+  --tw-gradient-to: #eef2ff !important;
+}
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  color: #0f172a;
+}
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #94a3b8 !important;
 }
 
 /* Smooth Animations */
@@ -109,13 +314,13 @@ body {
 
 @keyframes pulseGlow {
   0% {
-    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(168, 85, 247, 0);
+    box-shadow: 0 0 0 12px rgba(79, 70, 229, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
   }
 }
 

@@ -11,7 +11,7 @@ const ROLE_LABELS = {
 };
 
 export const LandingPage = ({ onGoToSignIn, onGoToSignUp, onGoToDashboard }) => {
-  const { role, logout, userProfile } = useApp();
+  const { role, logout, userProfile, theme, toggleTheme } = useApp();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -61,6 +61,15 @@ export const LandingPage = ({ onGoToSignIn, onGoToSignUp, onGoToDashboard }) => 
 
         {/* Auth Area */}
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-all text-xs font-bold cursor-pointer"
+          >
+            <span>{theme === 'dark' ? '☀️' : '🌙'}</span>
+            <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
           {!isLoggedIn ? (
             <div className="flex items-center gap-3">
               <button

@@ -16,7 +16,18 @@ export const Header = ({ title = "Welcome back!", subtitle = "Stay prepared, Sta
         <p className="text-xs text-purple-300/70 font-medium mt-1">{subtitle}</p>
       </div>
 
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-4">
+        {/* Quick Dark / Light Mode Toggle */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-all text-xs font-bold cursor-pointer shadow-sm"
+        >
+          <span className="text-sm">{theme === 'dark' ? '☀️' : '🌙'}</span>
+          <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+        </button>
+
         {/* User Profile Avatar with Interactive Dropdown */}
         <div className="relative z-50">
           <button
@@ -102,12 +113,12 @@ export const Header = ({ title = "Welcome back!", subtitle = "Stay prepared, Sta
                 >
                   <div className="flex items-center gap-2.5 text-xs font-bold text-purple-200">
                     <span className="text-base">{theme === 'dark' ? '🌙' : '☀️'}</span>
-                    <span>{theme === 'dark' ? 'Dark Royal Purple' : 'Light Royal Purple'}</span>
+                    <span>{theme === 'dark' ? 'Midnight Slate (Dark)' : 'Clean Daylight (Light)'}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`px-2.5 py-1 rounded-xl text-[11px] font-black transition-all ${
                       theme === 'dark' 
-                        ? 'bg-purple-600 text-white shadow-md shadow-purple-600/40' 
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/40' 
                         : 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/40'
                     }`}>
                       {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
