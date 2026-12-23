@@ -134,16 +134,19 @@ export const EditProfileModal = ({ onClose }) => {
               )}
             </div>
 
-            {/* Email Address */}
+            {/* Email Address (Read-Only) */}
             <div className="space-y-1.5">
-              <label className="block text-purple-200 font-extrabold text-xs">Email Address</label>
+              <div className="flex items-center justify-between">
+                <label className="block text-purple-200 font-extrabold text-xs">Email Address</label>
+                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">🔒 Locked</span>
+              </div>
               <input
                 type="email"
                 value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="user@disasteriq.edu"
-                className="w-full bg-[#160d29] border border-purple-500/40 text-white rounded-2xl px-4 py-3 text-xs font-medium focus:border-purple-400 focus:ring-2 focus:ring-purple-500/30 outline-none transition-all"
-                required
+                readOnly
+                disabled
+                title="Email address cannot be changed"
+                className="w-full bg-[#160d29] border border-purple-500/40 text-white rounded-2xl px-4 py-3 text-xs font-medium opacity-70 cursor-not-allowed outline-none"
               />
             </div>
 
